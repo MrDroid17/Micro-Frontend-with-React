@@ -1,0 +1,25 @@
+import {merge} from "webpack-merge";
+import ModuleFederationPlugin from "webpack/lib/container/ModuleFederationPlugin.js";
+import commonConfig from "./webpack.common.js";
+import packageJson from '../package.json' with {type: 'json'};
+
+const domain = process.env.PRODUCTION_DOMAIN;
+
+const prodConfig =  {
+    mode: 'production',
+    output: {
+        filename: '[name].[contenthash].js'
+    },
+    plugins: [
+        new ModuleFederationPlugin({
+            name: 'container',
+            remotes: {
+                marketing: `marketing@${domain}/marketing/remoteEntry.js` // assume that is the domain where marketing is deployed
+            },
+            shared: packageJson.dependencies 
+        }),
+    ],
+    
+}
+
+export default merge(commonConfig, prodConfig);

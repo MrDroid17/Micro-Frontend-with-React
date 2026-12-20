@@ -1,3 +1,6 @@
+import HtmlWebpackPlugin from "html-webpack-plugin";
+
+
 export default {
     module: {
         rules: [
@@ -14,5 +17,10 @@ export default {
 
             }
         ]
-    }
+    },
+    plugins: [
+        new HtmlWebpackPlugin({
+            template: './public/index.html'
+        })
+    ]
 }

@@ -1,24 +1,22 @@
 import React from "react";
 import ReactDOM from "react-dom";
+import App from "./App";
 // mount fn to start up the app
 
 
-const mount =  (el) =>{
+const mount = (el) => {
     ReactDOM.render(
-        <h1>Hi this is marketing Team</h1>, el
+        <App />, el
     )
 }
 
 // if we are in development and in isolation
-if(process.env.NODE_ENV === "development"){
+if (process.env.NODE_ENV === "development") {
     const marketingDevRoot = document.querySelector('#_marketing-root');
-    if(marketingDevRoot) mount(marketingDevRoot);
-} 
 
-
-// call mount immediately
-
+    // call mount immediately
+    if (marketingDevRoot) mount(marketingDevRoot);
+}
 
 // we are running through container
-
-
+export { mount };

@@ -1,6 +1,7 @@
 import { merge } from "webpack-merge";
-import HtmlWebpackPlugin from "html-webpack-plugin";
-import commonConfig from "./webpack.common.js"
+import commonConfig from "./webpack.common.js";
+import ModuleFederationPlugin from "webpack/lib/container/ModuleFederationPlugin.js";
+import packageJSON from "../package.json" with {type: 'json'};
 
 const devConfig = {
     mode: 'development',
@@ -11,8 +12,13 @@ const devConfig = {
         }
     },
     plugins: [
-        new HtmlWebpackPlugin({
-            template: './public/index.html'
+        new ModuleFederationPlugin({
+            name: 'marketing',
+            filename: 'remoteEntry.js',
+            exposes: {
+                './Marketing': './src/bootstrap'
+            },
+            shared: packageJSON.dependencies
         })
     ]
 }
