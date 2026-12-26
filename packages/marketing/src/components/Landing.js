@@ -65,6 +65,7 @@ const cards = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 
 export default function Album() {
   const classes = useStyles();
+  const [imageSeed] = React.useState(() => Math.random().toString(36).slice(2));
 
   return (
     <React.Fragment>
@@ -119,7 +120,7 @@ export default function Album() {
                 <Card className={classes.card}>
                   <CardMedia
                     className={classes.cardMedia}
-                    image="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80"
+                    image={`https://picsum.photos/seed/${imageSeed}-${card}/800/450`}
                     title="Image title"
                   />
                   <CardContent className={classes.cardContent}>
