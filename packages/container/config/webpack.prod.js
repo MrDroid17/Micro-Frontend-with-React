@@ -15,10 +15,10 @@ const prodConfig =  {
         new ModuleFederationPlugin({
             name: 'container',
             remotes: {
-                marketing: `marketing@${domain}/marketing/remoteEntry.js` // assume that is the domain where marketing is deployed
+                marketing: `marketing@${domain}/marketing/latest/remoteEntry.js` // assume that is the domain where marketing is deployed
             },
             shared: packageJson.dependencies 
-        }),
+        }), 
     ],
     
 }

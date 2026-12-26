@@ -6,14 +6,15 @@ import packageJson from '../package.json' with {type: 'json'};
 const prodConfig =  {
     mode: 'production',
     output: {   
-        filename: '[name].[contenthash].js'
+        filename: '[name].[contenthash].js',
+        publicPath: '/marketing/latest/'
     },
     plugins: [  
         new ModuleFederationPlugin({
             name: 'marketing',
             filename: 'remoteEntry.js',
             exposes: {
-                './MarketingApp': './src/bootstrap' // this is the file that will be exposed to other applications
+                './Marketing': './src/bootstrap' // this is the file that will be exposed to other applications
             },
             shared: packageJson.dependencies 
         }),
