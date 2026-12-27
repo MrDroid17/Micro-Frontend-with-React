@@ -6,7 +6,7 @@ import Pricing from "./components/Pricing";
 
 const generateClassName = createGenerateClassName({
 
-    productionPrefix: 'marketing',
+    productionPrefix: 'ma',
     seed: 'marketing'
 })
 

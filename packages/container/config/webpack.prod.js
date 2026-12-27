@@ -1,11 +1,11 @@
-import {merge} from "webpack-merge";
+import { merge } from "webpack-merge";
 import ModuleFederationPlugin from "webpack/lib/container/ModuleFederationPlugin.js";
 import commonConfig from "./webpack.common.js";
 import packageJson from '../package.json' with {type: 'json'};
 
 const domain = process.env.PRODUCTION_DOMAIN;
 
-const prodConfig =  {
+const prodConfig = {
     mode: 'production',
     output: {
         filename: '[name].[contenthash].js',
@@ -15,12 +15,13 @@ const prodConfig =  {
         new ModuleFederationPlugin({
             name: 'container',
             remotes: {
-                marketing: `marketing@${domain}/marketing/latest/remoteEntry.js` // assume that is the domain where marketing is deployed
+                marketing: `marketing@${domain}/marketing/latest/remoteEntry.js`, // assume that is the domain where marketing is deployed
+                auth: `auth@${domain}/auth/latest/remoteEntry.js` // assume that is the domain where auth is deployed
             },
-            shared: packageJson.dependencies 
-        }), 
+            shared: packageJson.dependencies
+        }),
     ],
-    
+
 }
 
 export default merge(commonConfig, prodConfig);
