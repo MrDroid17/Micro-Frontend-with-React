@@ -15,8 +15,12 @@ const prodConfig = {
         new ModuleFederationPlugin({
             name: 'container',
             remotes: {
-                marketing: `marketing@${domain}/marketing/latest/remoteEntry.js`, // assume that is the domain where marketing is deployed
-                auth: `auth@${domain}/auth/latest/remoteEntry.js` // assume that is the domain where auth is deployed
+                // assume that is the domain where marketing is deployed
+                marketing: `marketing@${domain}/marketing/latest/remoteEntry.js`,
+                // assume that is the domain where auth is deployed
+                auth: `auth@${domain}/auth/latest/remoteEntry.js`,
+                // assume that is the domain where dashboard is deployed
+                dashboard: `dashboard@${domain}/dashboard/latest/remoteEntry.js`
             },
             shared: packageJson.dependencies
         }),
