@@ -11,6 +11,7 @@ import Typography from '@material-ui/core/Typography';
 import { makeStyles } from '@material-ui/core/styles';
 import Container from '@material-ui/core/Container';
 import { Link } from 'react-router-dom';
+import demoUsers from '../data/users.json';
 
 function Copyright() {
   return (
@@ -52,6 +53,30 @@ const useStyles = makeStyles((theme) => ({
 
 export default function SignIn({ onSignIn }) {
   const classes = useStyles();
+  const [error, setError] = React.useState('');
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const email = formData.get('email').trim().toLowerCase();
+    const password = formData.get('password');
+    const registeredUsers = JSON.parse(
+      localStorage.getItem('registeredUsers') || '[]'
+    );
+    const user = [...demoUsers, ...registeredUsers].find(
+      (candidate) =>
+        candidate.email.toLowerCase() === email &&
+        candidate.password === password
+    );
+
+    if (!user) {
+      setError('Invalid email or password.');
+      return;
+    }
+
+    setError('');
+    if (onSignIn) onSignIn();
+  };
 
   return (
     <Container component="main" maxWidth="xs">
@@ -63,15 +88,15 @@ export default function SignIn({ onSignIn }) {
           Sign in
         </Typography>
         <form
-          onSubmit={(e) => e.preventDefault()}
+          onSubmit={handleSubmit}
           className={classes.form}
-          noValidate
         >
           <TextField
             variant="outlined"
             margin="normal"
             required
             fullWidth
+            type="email"
             id="email"
             label="Email Address"
             name="email"
@@ -88,7 +113,9 @@ export default function SignIn({ onSignIn }) {
             type="password"
             id="password"
             autoComplete="current-password"
+            inputProps={{ minLength: 6 }}
           />
+          {error && <Typography color="error" role="alert">{error}</Typography>}
           <FormControlLabel
             control={<Checkbox value="remember" color="primary" />}
             label="Remember me"
@@ -99,7 +126,6 @@ export default function SignIn({ onSignIn }) {
             variant="contained"
             color="primary"
             className={classes.submit}
-            onClick={onSignIn}
           >
             Sign In
           </Button>

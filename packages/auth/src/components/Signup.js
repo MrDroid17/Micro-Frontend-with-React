@@ -11,6 +11,7 @@ import Typography from '@material-ui/core/Typography';
 import { makeStyles } from '@material-ui/core/styles';
 import Container from '@material-ui/core/Container';
 import { Link } from 'react-router-dom';
+import demoUsers from '../data/users.json';
 
 function Copyright() {
   return (
@@ -49,6 +50,36 @@ const useStyles = makeStyles((theme) => ({
 
 export default function SignUp({ onSignIn }) {
   const classes = useStyles();
+  const [error, setError] = React.useState('');
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const email = formData.get('email').trim().toLowerCase();
+    const registeredUsers = JSON.parse(
+      localStorage.getItem('registeredUsers') || '[]'
+    );
+
+    if ([...demoUsers, ...registeredUsers].some((user) => user.email === email)) {
+      setError('An account with this email already exists.');
+      return;
+    }
+
+    const user = {
+      name: `${formData.get('firstName').trim()} ${formData
+        .get('lastName')
+        .trim()}`,
+      email,
+      password: formData.get('password'),
+    };
+    localStorage.setItem(
+      'registeredUsers',
+      JSON.stringify([...registeredUsers, user])
+    );
+
+    setError('');
+    if (onSignIn) onSignIn();
+  };
 
   return (
     <Container component="main" maxWidth="xs">
@@ -60,9 +91,8 @@ export default function SignUp({ onSignIn }) {
           Sign up
         </Typography>
         <form
-          onSubmit={(e) => e.preventDefault()}
+          onSubmit={handleSubmit}
           className={classes.form}
-          noValidate
         >
           <Grid container spacing={2}>
             <Grid item xs={12} sm={6}>
@@ -97,6 +127,7 @@ export default function SignUp({ onSignIn }) {
                 label="Email Address"
                 name="email"
                 autoComplete="email"
+                type="email"
               />
             </Grid>
             <Grid item xs={12}>
@@ -109,6 +140,7 @@ export default function SignUp({ onSignIn }) {
                 type="password"
                 id="password"
                 autoComplete="current-password"
+                inputProps={{ minLength: 6 }}
               />
             </Grid>
             <Grid item xs={12}>
@@ -118,13 +150,13 @@ export default function SignUp({ onSignIn }) {
               />
             </Grid>
           </Grid>
+          {error && <Typography color="error" role="alert">{error}</Typography>}
           <Button
             type="submit"
             fullWidth
             variant="contained"
             color="primary"
             className={classes.submit}
-            onClick={onSignIn}
           >
             Sign Up
           </Button>
